@@ -1,0 +1,370 @@
+@import "swiper/css";
+@import "swiper/css/pagination";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/*@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Work+Sans:wght@300;400;500;600&display=swap');*/
+
+@font-face {
+  font-family: "Ivy-Presto";
+  src: url("./assets/fonts/fonnts.com-Ivy-Presto-Headline-Thin.otf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@layer base {
+  :root {
+    --background: 36 33% 97%;
+    --foreground: 200 25% 15%;
+
+    --card: 36 30% 95%;
+    --card-foreground: 200 25% 15%;
+
+    --popover: 36 30% 95%;
+    --popover-foreground: 200 25% 15%;
+
+    --primary: 60 42.31% 20.39%;
+    --primary-foreground: 36 33% 97%;
+
+    --secondary: 36 40% 90%;
+    --secondary-foreground: 200 25% 15%;
+
+    --muted: 36 25% 92%;
+    --muted-foreground: 200 15% 45%;
+
+    --accent: 35 60% 55%;
+    --accent-foreground: 200 25% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 36 20% 85%;
+    --input: 36 20% 85%;
+    --ring: 180 35% 35%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --ocean: 180 35% 35%;
+    --ocean-light: 180 30% 45%;
+    --ocean-dark: 60 42.86% 15.1%;
+    --sand: 36 33% 97%;
+    --sand-dark: 36 30% 90%;
+    --palm: 145 35% 35%;
+    --gold: 26.87 55.37% 52.55%;
+    --coral: 15 70% 65%;
+
+    --font-serif: 'Ivy-Presto', Georgia, serif;
+    --font-sans: 'Work Sans', system-ui, sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 200 25% 12%;
+    --foreground: 36 33% 97%;
+
+    --card: 200 25% 15%;
+    --card-foreground: 36 33% 97%;
+
+    --popover: 200 25% 15%;
+    --popover-foreground: 36 33% 97%;
+
+    --primary: 180 30% 50%;
+    --primary-foreground: 200 25% 12%;
+
+    --secondary: 200 20% 20%;
+    --secondary-foreground: 36 33% 97%;
+
+    --muted: 200 20% 20%;
+    --muted-foreground: 36 20% 70%;
+
+    --accent: 35 60% 55%;
+    --accent-foreground: 200 25% 12%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 200 20% 25%;
+    --input: 200 20% 25%;
+    --ring: 180 30% 50%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+    letter-spacing: 1px;
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.8s ease-out forwards;
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/**
+ * Amenities popup animation style start
+ */
+@keyframes wave {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes modalAppear {
+  0% {
+    transform: scale(0.95) translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateX(-5px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes iconPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pingSlow {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes badgeAppear {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes listItemAppear {
+  0% {
+    transform: translateX(-5px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes imageAppear {
+  0% {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-wave {
+  animation: wave 1.5s ease-out;
+}
+
+.animate-modal-appear {
+  animation: modalAppear 0.3s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-delay-1 {
+  animation: slideIn 0.4s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-delay-2 {
+  animation: slideIn 0.4s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+.animate-icon-pulse {
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+.animate-ping-slow {
+  animation: pingSlow 2s ease-in-out infinite;
+}
+
+.animate-badge-appear {
+  animation: badgeAppear 0.3s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-list-item-appear {
+  animation: listItemAppear 0.3s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-image-appear {
+  animation: imageAppear 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+/* Line clamping utility */
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Amenities popup style end */
+
+/* Home Banner Slider popup style start */
+
+@keyframes zoomIn {
+  from { transform: scale(1); }
+  to   { transform: scale(1.12); }
+}
+
+/* Home Banner Slider popup style end */
